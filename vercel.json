@@ -24,7 +24,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|icons/|manifest\\.webmanifest|sw\\.js|offline\\.html|robots\\.txt|sitemap\\.xml|google[a-zA-Z0-9]+\\.html).*)",
+      "source": "/((?!api/|assets/|icons/|manifest\\.webmanifest|sw\\.js|offline\\.html).*)",
       "destination": "/index.html"
     }
   ]
