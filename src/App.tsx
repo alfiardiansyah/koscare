@@ -79,6 +79,39 @@ const LoadingFallback: React.FC = () => (
   </div>
 );
 
+class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { errorMessage: string | null }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { errorMessage: null };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { errorMessage: error?.message || 'Terjadi kesalahan saat merender halaman.' };
+  }
+
+  render() {
+    if (this.state.errorMessage) {
+      return (
+        <div className="min-h-dvh flex flex-col items-center justify-center bg-[#faf8ff] p-6 text-center text-[#1e1b4b]">
+          <h1 className="text-lg font-extrabold text-rose-600">Gagal Memuat Halaman</h1>
+          <p className="mt-2 max-w-md text-sm text-[#6b6684]">{this.state.errorMessage}</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="touch-target mt-4 rounded-xl bg-[#8b5cf6] px-5 py-2.5 text-sm font-bold text-white"
+          >
+            Muat Ulang
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const RoleGuard: React.FC<{
   allowedRoles: UserRole[];
   featureKey?: string;
@@ -112,8 +145,9 @@ const RoleGuard: React.FC<{
 };
 
 export const App: React.FC = () => (
-  <AppProvider>
-    <BrowserRouter>
+  <ErrorBoundary>
+    <AppProvider>
+      <BrowserRouter>
       <Suspense fallback={<LoadingFallback />}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
@@ -298,7 +332,8 @@ export const App: React.FC = () => (
         </Routes>
       </Suspense>
     </BrowserRouter>
-  </AppProvider>
+    </AppProvider>
+  </ErrorBoundary>
 );
 
 export default App;

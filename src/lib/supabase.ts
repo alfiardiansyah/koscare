@@ -1,24 +1,33 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
+const rawKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
 
 export const isSupabaseConfigured = Boolean(
-  supabaseUrl &&
-    supabaseAnonKey &&
-    !supabaseUrl.includes('your-project-ref') &&
-    !supabaseAnonKey.includes('your-supabase-anon-key')
+  rawUrl &&
+    rawKey &&
+    /^https?:\/\//i.test(rawUrl) &&
+    !rawUrl.includes('your-project-ref') &&
+    !rawKey.includes('your-supabase-anon-key')
 );
 
-export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl!, supabaseAnonKey!, {
+function createSafeSupabaseClient(): SupabaseClient | null {
+  if (!isSupabaseConfigured || !rawUrl || !rawKey) return null;
+  try {
+    return createClient(rawUrl, rawKey, {
       auth: {
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: true
       }
-    })
-  : null;
+    });
+  } catch (err) {
+    console.error('Supabase init failed:', err);
+    return null;
+  }
+}
+
+export const supabase: SupabaseClient | null = createSafeSupabaseClient();
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
