@@ -1,0 +1,14 @@
+# KosCare Apache Security Configuration
+Options -Indexes
+ServerSignature Off
+
+<FilesMatch "^\.(?!well-known)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Lindungi file konfigurasi sensitif
+<FilesMatch "(database\.php|\.sql|\.env)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

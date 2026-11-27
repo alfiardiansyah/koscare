@@ -1,0 +1,26 @@
+{
+  "name": "KosCare — Pelaporan Fasilitas Kos",
+  "short_name": "KosCare",
+  "description": "Sistem pelaporan dan pemantauan kerusakan fasilitas kos secara real-time untuk penghuni, pengelola, dan teknisi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf8ff",
+  "theme_color": "#8b5cf6",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
